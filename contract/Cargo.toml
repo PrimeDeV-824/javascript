@@ -1,0 +1,36 @@
+[package]
+name = "onchain-todo-list"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "On-chain quest log for Injective"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+
+[dependencies]
+cosmwasm-schema = "=3.0.5"
+cosmwasm-std = { version = "=3.0.5", default-features = false, features = ["exports", "iterator", "std"] }
+cw-storage-plus = "=3.0.1"
+cw2 = "=3.0.0"
+schemars = "=0.8.22"
+serde = { version = "=1.0.219", default-features = false, features = ["alloc", "derive"] }
+thiserror = "=1.0.69"
+
+
+[dev-dependencies]
+cw-multi-test = "3.0.0"
+
+[profile.release]
+codegen-units = 1
+debug = false
+debug-assertions = false
+incremental = false
+lto = true
+opt-level = 3
+overflow-checks = true
+panic = "abort"
+rpath = false
